@@ -1,0 +1,17 @@
++incdir+common
++incdir+demo/rtl
++incdir+demo/formal
+common/sva_handshake_checker.sv
+common/sva_fifo_checker.sv
+common/sva_fifo_data_checker.sv
+common/sva_fsm_checker.sv
+common/sva_fsm_transition_checker.sv
+common/sva_arb_checker.sv
+demo/rtl/rv_fifo_demo.sv
+demo/rtl/fsm_demo.sv
+demo/rtl/arb_demo.sv
+demo/formal/formal_assumptions.sv
+demo/formal/formal_assertions.sv
+demo/formal/formal_covers.sv
+demo/formal/formal_top.sv
+demo/formal/formal_bind.sv

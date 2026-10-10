@@ -1,0 +1,10 @@
+{
+  "status": "EMPTY_UNTIL_LOCAL_LIBRARY_AUDIT",
+  "rules": [
+    "Only add entries after inspecting the actual installed source/header and macro expansion.",
+    "Record exact source path, file hash, macro spelling, formal arguments, clock/reset/enable semantics and supported tools.",
+    "Do not infer behavior from a macro name.",
+    "Do not copy proprietary implementation bodies into this project."
+  ],
+  "checkers": []
+}

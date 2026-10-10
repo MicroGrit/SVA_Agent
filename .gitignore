@@ -1,0 +1,13 @@
+/build/
+reports/vcf_help/
+reports/library_inventory.md
+reports/library_inventory.json
+reports/scan_environment.txt
+*.log
+*.vpd
+*.fsdb
+csrc/
+simv*
+*.daidir/
+__pycache__/
+*.pyc

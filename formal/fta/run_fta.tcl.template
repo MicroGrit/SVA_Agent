@@ -1,0 +1,29 @@
+# SVA Agent - VC Formal FTA TCL模板
+# TODO：填入经本机帮助核实的FTA命令。
+# 示例依据VC Formal Quick Reference Guide的FTA章节和VC Formal Verification User Guide第19.2.1节、第19.3节。
+# 运行前用目标服务器的VC Formal帮助核实FTA入口、注入选项和报告格式。
+
+puts "SVA Agent FTA template: 请先核实本机FTA help和版本。"
+
+# [LOCAL_VERIFIED_COMMANDS_BEGIN]
+# 在项目根目录载入Demo并准备RTL故障注入。filelist包含Demo的属性和bind。
+# set_fml_appmode FPV
+# read_file -top formal_top -sva -format sverilog -vcs {-f demo/formal/formal.f} -inject_fault RTL
+#
+# 设置Demo的时钟及低有效复位。100是示例周期，按设计规格及工具的时间单位调整。
+# create_clock clk -period 100
+# create_reset rst_n -sense low
+# sim_run -stable
+# sim_save_reset
+#
+# 先在故障禁用的状态下运行FPV，和注入前的基线比较。
+# check_fv -block
+# report_fv -list
+#
+# 切换到FTA并分析FPV父任务。父任务名不同时，替换-par_task后的FPV。
+# set_fml_appmode FTA
+# compute_fta -par_task FPV -block
+# report_fv
+# [LOCAL_VERIFIED_COMMANDS_END]
+
+error "SVA Agent: FTA TCL尚未填入经本机版本帮助核实的命令，停止执行。"

@@ -1,0 +1,53 @@
+# SVA Agent - VC Formal FPV TCL模板
+# TODO：填入经本机帮助核实的FPV命令。
+# 示例依据VC Formal Quick Reference Guide的FPV章节及VC Formal Verification User Guide第4.6.2.4节、第4.7.2节。
+# 运行前用目标服务器的VC Formal帮助核实选项，并按设计规格审查时钟、复位和属性。
+
+puts "============================================================"
+puts "SVA Agent FPV template"
+puts "请先核实工具版本、启动方式、FPV app命令和analyze/elaborate/clock/reset/prove流程。"
+puts "============================================================"
+
+# [LOCAL_VERIFIED_COMMANDS_BEGIN]
+# 示例一：在项目根目录载入Demo。filelist已包含Assume、Assert、Cover和bind。
+# set_fml_appmode FPV
+# read_file -top formal_top -sva -format sverilog -vcs {-f demo/formal/formal.f}
+#
+# Demo使用clk和低有效复位rst_n。100是示例周期，按设计规格及工具的时间单位调整。
+# create_clock clk -period 100
+# create_reset rst_n -sense low
+#
+# 可选：在初始化前用Tcl为已载入的Demo添加属性。以下示例在clk上升沿采样rst_n。
+# 假设：上游在反压期间保持环境输入s_valid。
+# fvassume tcl_source_keeps_valid -expr {@(posedge clk) ((rst_n && s_valid && !s_ready) |=> (!rst_n || s_valid))}
+# 断言：DUT在下游反压期间保持输出m_valid。
+# fvassert tcl_output_keeps_valid -expr {@(posedge clk) ((rst_n && m_valid && !m_ready) |=> (!rst_n || m_valid))}
+# 覆盖：检查输出反压场景是否可达，也就是上述断言的前件能否触发。
+# fvcover tcl_output_stall -expr {@(posedge clk) (rst_n && m_valid && !m_ready)}
+#
+# 初始化并保存复位状态。
+# sim_run -stable
+# sim_save_reset
+#
+# 检查设计设置，启用空成功检查，阻塞运行FPV并查看属性结果。
+# check_fv_setup
+# report_fv_setup -list
+# set_fml_var fml_vacuity_on true
+# check_fv -block
+# report_fv -list
+#
+# 示例二：在使用SVA Checker Library时，用以下命令替换上方的read_file。
+# -assert svaext+checker须完整保留在-vcs引号内。核对库目录名的大小写。
+# 使用全局时钟检查器时，设计须定义全局时钟，并在Tcl中把其采样事件映射到实际时钟。
+# 替换testDir和设计顶层，并按该设计的规格调整上方时钟与复位命令。
+# set testDir {/path/to/tests}
+# set VC_STATIC_HOME $::env(VC_STATIC_HOME)
+# read_file -sva -top top \
+#     -vcs "$testDir/test9.v \
+#     -sverilog \
+#     -assert svaext+checker \
+#     +incdir+$VC_STATIC_HOME/packages/SVACheckerLib \
+#     +define+SVA_GLOBAL_CLOCK"
+# [LOCAL_VERIFIED_COMMANDS_END]
+
+error "SVA Agent: FPV TCL尚未填入经本机版本帮助核实的命令，停止执行以避免误用。"

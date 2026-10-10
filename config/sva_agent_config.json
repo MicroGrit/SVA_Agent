@@ -1,0 +1,27 @@
+{
+  "project_name": "SVA Agent",
+  "preferred_backend_order": ["VC_STATIC", "VCS", "IEEE_SVA"],
+  "formal_apps_in_scope": ["AEP", "FPV", "FTA", "FORMAL_COVERAGE"],
+  "default_clocking": "explicit_per_checker",
+  "default_reset": {
+    "signal": "rst_n",
+    "active_level": 0,
+    "synchronous": false,
+    "note": "Per-DUT override required; do not assume this default is correct."
+  },
+  "sva_style": {
+    "prefer_bounded_temporal": true,
+    "require_past_valid_guard": true,
+    "review_vacuity": true,
+    "require_cover_for_important_implication": true,
+    "avoid_unbounded_without_spec": true,
+    "avoid_complex_sequence_operators_by_default": true
+  },
+  "safety": {
+    "do_not_modify_dut": true,
+    "do_not_invent_vendor_macros": true,
+    "do_not_invent_vcf_commands": true,
+    "human_review_required": true,
+    "not_for_production_signoff": true
+  }
+}

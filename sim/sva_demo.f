@@ -1,0 +1,14 @@
++define+SVA_BACKEND_IEEE
++incdir+common
++incdir+demo/rtl
+common/sva_handshake_checker.sv
+demo/rtl/rv_fifo_demo.sv
+demo/rtl/fsm_demo.sv
+demo/rtl/arb_demo.sv
+common/sva_fifo_checker.sv
+common/sva_fifo_data_checker.sv
+common/sva_fsm_checker.sv
+common/sva_fsm_transition_checker.sv
+common/sva_arb_checker.sv
+demo/bind/sva_demo_bind.sv
+demo/tb/tb_demo.sv
