@@ -55,9 +55,10 @@ SVA_Agent/
 
 ## 5. 安装和首次部署
 
-### 5.1 进入工程目录
+### 5.1 克隆工程
 
 ```bash
+git clone git@github.com:MicroGrit/SVA_Agent.git
 cd SVA_Agent
 ```
 
