@@ -124,6 +124,10 @@ Linux路径区分大小写。请按本机实际安装路径核对`+incdir+`后�
 
 ## 6. 推荐首次工作顺序
 
+<img src="flow.svg" alt="SVA验证流程图" width="50%">
+
+流程从分析设计规格和RTL开始，经Checker选型与属性编写，进入工具验证和结果审查。
+
 1. 执行`scan_synopsys_sva.sh`，得到本机真实库清单。
 2. 探测VC Formal版本、FPV/AEP/FTA/Coverage应用帮助和可用命令。
 3. 收集目标DUT的RTL、filelist、参数覆盖、顶层模块、时钟/复位定义、接口协议规格和elaboration日志。
